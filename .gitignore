@@ -18,6 +18,8 @@ ENV/
 # IDE
 .vscode/
 .idea/
+.kiro/
+
 *.swp
 *.swo
 *~
@@ -62,3 +64,9 @@ desktop.ini
 # Logs
 *.log
 logs/
+
+# Personal tracking (local only)
+docs/IMPLEMENTATION_TRACKER.md
+docs/SESSION_LOG.md
+docs/SKILLS.md
+docs/CODE_AUDIT.md
