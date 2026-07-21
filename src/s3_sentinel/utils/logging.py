@@ -14,8 +14,8 @@ def setup_logging(level: str | None = None) -> logging.Logger:
     Returns:
         Configured logger instance.
     """
-    log_level = level or os.getenv("S3_SENTINEL_LOG_LEVEL", "INFO")
-    numeric_level = getattr(logging, log_level.upper(), logging.INFO)
+    log_level = level if level is not None else os.getenv("S3_SENTINEL_LOG_LEVEL", "INFO")
+    numeric_level: int = getattr(logging, log_level.upper(), logging.INFO)
 
     logger = logging.getLogger("s3_sentinel")
     logger.setLevel(numeric_level)

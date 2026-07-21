@@ -36,7 +36,7 @@ def scan(
 ) -> None:
     """Scan S3 buckets for security misconfigurations."""
     _banner()
-    console.print(f"\n[bold green]▶[/] Starting scan...", highlight=False)
+    console.print("\n[bold green]▶[/] Starting scan...", highlight=False)
     console.print(f"  Profile: {profile or 'default'}")
     console.print(f"  Region:  {region or 'all regions'}")
     console.print(f"  Bucket:  {bucket or 'all buckets'}")

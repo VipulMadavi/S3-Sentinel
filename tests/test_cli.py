@@ -24,4 +24,5 @@ class TestCLI:
 
     def test_no_args_shows_help(self) -> None:
         result = runner.invoke(app, [])
-        assert result.exit_code == 0
+        # Typer exits with code 2 when no_args_is_help=True
+        assert result.exit_code == 2
