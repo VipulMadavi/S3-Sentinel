@@ -1,0 +1,14 @@
+# S3 Sentinel — Logging Configuration
+
+[logging]
+version = 1
+level = "INFO"
+format = "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"
+date_format = "%Y-%m-%d %H:%M:%S"
+
+# File logging (disabled by default, enable in production)
+[logging.file]
+enabled = false
+path = "./logs/s3_sentinel.log"
+max_bytes = 10_485_760  # 10 MB
+backup_count = 5

@@ -1,0 +1,51 @@
+# S3 Sentinel — Runtime Configuration
+# This file contains tunable parameters separate from application code.
+
+[scanner]
+# Maximum number of objects to inspect per bucket for public access checks
+max_objects_per_bucket = 1000
+# Timeout for individual API calls (seconds)
+api_timeout = 30
+# Number of concurrent bucket scans
+concurrency = 5
+
+[scoring]
+# Risk score weights (must sum to 1.0)
+[scoring.weights]
+public_access = 0.30
+bucket_policy = 0.20
+acl_exposure = 0.15
+encryption = 0.15
+versioning = 0.05
+logging = 0.05
+lifecycle = 0.05
+data_sensitivity = 0.05
+
+# Severity band thresholds (score 0-100)
+[scoring.bands]
+critical = 80
+high = 60
+medium = 40
+low = 20
+# Below 20 = info
+
+[sensitivity]
+# File extensions that suggest sensitive data
+sensitive_extensions = [
+    ".pem", ".key", ".pfx", ".p12",
+    ".env", ".credentials", ".secret",
+    ".csv", ".xlsx", ".sql", ".db",
+    ".bak", ".dump", ".tar.gz",
+]
+# Filename patterns (regex) for sensitive content
+sensitive_patterns = [
+    "password", "credential", "secret",
+    "private", "backup", "dump",
+    "ssn", "credit.?card", "bank",
+]
+
+[report]
+# Default output directory (relative to CWD)
+output_dir = "./reports"
+# Include timestamp in report filenames
+timestamp_reports = true
