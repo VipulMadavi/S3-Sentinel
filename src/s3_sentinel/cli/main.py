@@ -134,15 +134,11 @@ def scan(
     profile: str = typer.Option(None, "--profile", "-p", help="AWS profile name"),
     region: str = typer.Option(None, "--region", "-r", help="AWS region"),
     bucket: str = typer.Option(None, "--bucket", "-b", help="Scan a specific bucket"),
-    output: str = typer.Option(
-        "./reports", "--output", "-o", help="Output directory for reports"
-    ),
+    output: str = typer.Option("./reports", "--output", "-o", help="Output directory for reports"),
     format: str = typer.Option(  # noqa: A002
         "json", "--format", "-f", help="Report formats (comma-separated: json,csv,html)"
     ),
-    min_severity: str = typer.Option(
-        "low", "--min-severity", help="Minimum severity to report"
-    ),
+    min_severity: str = typer.Option("low", "--min-severity", help="Minimum severity to report"),
 ) -> None:
     """Scan S3 buckets for security misconfigurations."""
     _banner()
@@ -254,12 +250,8 @@ def check(
 
 @app.command()
 def report(
-    input_file: str = typer.Option(
-        ..., "--input", "-i", help="Path to scan results JSON"
-    ),
-    output: str = typer.Option(
-        "./reports", "--output", "-o", help="Output directory"
-    ),
+    input_file: str = typer.Option(..., "--input", "-i", help="Path to scan results JSON"),
+    output: str = typer.Option("./reports", "--output", "-o", help="Output directory"),
     format: str = typer.Option(  # noqa: A002
         "html", "--format", "-f", help="Report formats (comma-separated: json,csv,html)"
     ),

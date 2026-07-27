@@ -101,9 +101,7 @@ class TestJSONReporter:
         assert data["bucket_reports"] == []
         assert data["buckets_scanned"] == 0
 
-    def test_write_creates_file(
-        self, sample_result: ScanResult, tmp_path: Path
-    ) -> None:
+    def test_write_creates_file(self, sample_result: ScanResult, tmp_path: Path) -> None:
         reporter = JSONReporter()
         out_file = tmp_path / "reports" / "scan.json"
         result_path = reporter.write(sample_result, out_file)
@@ -145,9 +143,7 @@ class TestCSVReporter:
         rows = list(reader)
         assert len(rows) == 0
 
-    def test_write_creates_file(
-        self, sample_result: ScanResult, tmp_path: Path
-    ) -> None:
+    def test_write_creates_file(self, sample_result: ScanResult, tmp_path: Path) -> None:
         reporter = CSVReporter()
         out_file = tmp_path / "scan.csv"
         reporter.write(sample_result, out_file)
@@ -166,9 +162,7 @@ class TestHTMLReporter:
         assert reporter.format_name == "html"
         assert reporter.file_extension == ".html"
 
-    def test_generate_contains_key_elements(
-        self, sample_result: ScanResult
-    ) -> None:
+    def test_generate_contains_key_elements(self, sample_result: ScanResult) -> None:
         reporter = HTMLReporter()
         output = reporter.generate(sample_result)
 
@@ -179,9 +173,7 @@ class TestHTMLReporter:
         assert "123456789012" in output
         assert "Public access enabled" in output
 
-    def test_generate_contains_severity_badges(
-        self, sample_result: ScanResult
-    ) -> None:
+    def test_generate_contains_severity_badges(self, sample_result: ScanResult) -> None:
         reporter = HTMLReporter()
         output = reporter.generate(sample_result)
 
@@ -196,9 +188,7 @@ class TestHTMLReporter:
         assert "<!DOCTYPE html>" in output
         assert "S3 Sentinel" in output
 
-    def test_write_creates_file(
-        self, sample_result: ScanResult, tmp_path: Path
-    ) -> None:
+    def test_write_creates_file(self, sample_result: ScanResult, tmp_path: Path) -> None:
         reporter = HTMLReporter()
         out_file = tmp_path / "report.html"
         reporter.write(sample_result, out_file)

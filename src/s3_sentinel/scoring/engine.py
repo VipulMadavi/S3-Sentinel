@@ -113,9 +113,7 @@ class ScoringEngine:
 
         return total
 
-    def _compute_sensitivity_multiplier(
-        self, object_findings: list[ObjectFinding]
-    ) -> float:
+    def _compute_sensitivity_multiplier(self, object_findings: list[ObjectFinding]) -> float:
         """Determine sensitivity multiplier based on object findings.
 
         Classifies detected objects and returns the highest applicable multiplier.
