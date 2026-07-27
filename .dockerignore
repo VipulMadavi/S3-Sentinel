@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+.kiro/
+
+# Environment secrets
+.env
+.env.local
+.env.*.local
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+tests/
+
+# Type checking
+.mypy_cache/
+.ruff_cache/
+
+# Reports (generated output)
+reports/
+
+# Terraform
+terraform/
+
+# Docker
+.docker/
+.dockerignore
+Dockerfile
+
+# Git
+.git/
+.gitignore
+
+# Docs (not needed in image)
+docs/
+
+# OS files
+.DS_Store
+Thumbs.db

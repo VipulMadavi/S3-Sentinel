@@ -33,6 +33,15 @@ cp .env.example .env
 # Run
 s3-sentinel scan
 s3-sentinel scan --bucket my-bucket --format html
+s3-sentinel check --bucket my-bucket
+```
+
+## Docker
+
+```bash
+docker build -t s3-sentinel .
+docker run --env-file .env s3-sentinel scan
+docker run --env-file .env s3-sentinel scan --bucket my-bucket --format json
 ```
 
 ## Reports
@@ -50,12 +59,22 @@ s3-sentinel scan --format html --output ./reports
 ```bash
 # Tests
 pytest
+pytest --cov=s3_sentinel
 
 # Lint
 ruff check src/ tests/ --fix
+ruff format src/ tests/
 
 # Type check
 mypy src/
+```
+
+## Test Infrastructure
+
+Terraform configs in `terraform/` create intentionally misconfigured buckets for scanner validation:
+
+```bash
+cd terraform && terraform init && terraform apply
 ```
 
 ## Documentation
