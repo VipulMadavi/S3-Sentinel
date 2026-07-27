@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S3 Sentinel — Security Report</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; color: #1e293b; line-height: 1.6; padding: 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+        .meta { color: #64748b; margin-bottom: 2rem; font-size: 0.9rem; }
+        .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .card { background: #fff; border-radius: 8px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .card-label { font-size: 0.8rem; text-transform: uppercase; color: #64748b; letter-spacing: 0.05em; }
+        .card-value { font-size: 1.5rem; font-weight: 700; margin-top: 0.25rem; }
+        .bucket-section { background: #fff; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .bucket-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .bucket-name { font-size: 1.1rem; font-weight: 600; }
+        .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; color: #fff; text-transform: uppercase; }
+        .score { font-size: 1.1rem; font-weight: 700; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        th { text-align: left; padding: 0.5rem; border-bottom: 2px solid #e2e8f0; color: #64748b; font-weight: 600; }
+        td { padding: 0.5rem; border-bottom: 1px solid #f1f5f9; }
+        .empty { color: #94a3b8; font-style: italic; padding: 1rem; }
+        footer { margin-top: 2rem; text-align: center; color: #94a3b8; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>S3 Sentinel Security Report</h1>
+        <p class="meta">
+            Account: {{ result.account_id or "N/A" }} |
+            Scanned: {{ result.scan_start.strftime('%Y-%m-%d %H:%M UTC') if result.scan_start else "N/A" }} |
+            Buckets: {{ result.buckets_scanned }}
+        </p>
+
+        <div class="summary">
+            <div class="card">
+                <div class="card-label">Total Findings</div>
+                <div class="card-value">{{ result.total_findings }}</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Buckets Scanned</div>
+                <div class="card-value">{{ result.buckets_scanned }}</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Highest Severity</div>
+                <div class="card-value" style="color: {{ severity_color(result.highest_severity) }}">
+                    {{ result.highest_severity | upper }}
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-label">Errors</div>
+                <div class="card-value">{{ result.errors | length }}</div>
+            </div>
+        </div>
+
+        {% for report in result.bucket_reports %}
+        <div class="bucket-section">
+            <div class="bucket-header">
+                <span class="bucket-name">{{ report.bucket_name }}</span>
+                <span>
+                    <span class="badge" style="background: {{ severity_color(report.severity) }}">{{ report.severity | upper }}</span>
+                    <span class="score">{{ report.risk_score }}</span>
+                </span>
+            </div>
+
+            {% if report.findings %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Severity</th>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Remediation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for finding in report.findings %}
+                    <tr>
+                        <td>{{ finding.category.value }}</td>
+                        <td><span class="badge" style="background: {{ severity_color(finding.severity) }}">{{ finding.severity | upper }}</span></td>
+                        <td>{{ finding.title }}</td>
+                        <td>{{ finding.description }}</td>
+                        <td>{{ finding.remediation or "—" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="empty">No findings — bucket is well-configured.</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        {% if result.errors %}
+        <div class="bucket-section">
+            <h2 style="margin-bottom: 1rem;">Errors</h2>
+            <ul>
+                {% for error in result.errors %}
+                <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <footer>
+            Generated by S3 Sentinel
+        </footer>
+    </div>
+</body>
+</html>
