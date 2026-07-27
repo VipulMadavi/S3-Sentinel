@@ -16,7 +16,7 @@ class TestCLI:
         assert "S3 Sentinel" in result.output
 
     def test_scan_help(self) -> None:
-        result = runner.invoke(app, ["scan", "--help"])
+        result = runner.invoke(app, ["scan", "--help"], color=False)
         assert result.exit_code == 0
         assert "--profile" in result.output
         assert "--region" in result.output
